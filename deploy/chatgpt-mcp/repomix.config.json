@@ -1,0 +1,33 @@
+{
+  "input": {
+    "maxFileSize": 1000000
+  },
+  "output": {
+    "style": "json",
+    "compress": false,
+    "git": {
+      "sortByChanges": false,
+      "includeDiffs": false,
+      "includeLogs": false
+    }
+  },
+  "ignore": {
+    "useGitignore": true,
+    "useDefaultPatterns": true,
+    "customPatterns": [
+      "**/.env",
+      "**/.env.*",
+      "**/*.pem",
+      "**/*.key",
+      "**/*.jks",
+      "**/*.keystore",
+      "**/*.p12",
+      "**/id_rsa",
+      "**/id_ed25519",
+      "**/credentials.json"
+    ]
+  },
+  "security": {
+    "enableSecurityCheck": true
+  }
+}

@@ -1,0 +1,26 @@
+services:
+  repomix-mcp:
+    build:
+      context: ../..
+      dockerfile: deploy/chatgpt-mcp/Dockerfile
+    env_file:
+      - .env
+    ports:
+      - "127.0.0.1:18081:8080"
+    read_only: true
+    tmpfs:
+      - /tmp:size=512m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 1g
+    cpus: 1.5
+    pids_limit: 128
+    init: true
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
