@@ -54,3 +54,13 @@ No live endpoint or installed ChatGPT plugin is claimed by this patch.
 
 Upstream: https://github.com/yamadashy/repomix (MIT, retain LICENSE).
 SDK: https://github.com/modelcontextprotocol/typescript-sdk/tree/v2.4.0
+
+## Fork CI integrations
+
+Local coverage generation and GitHub coverage/JUnit artifacts are always retained.
+Codecov publication requires a configured `CODECOV_TOKEN` secret; with no token,
+only the external upload steps are skipped. A configured upload failure remains a failure.
+Claude jobs require `ENABLE_CLAUDE_CODE=true` as a repository Actions variable,
+the Claude GitHub App installed on this fork, and a valid OAuth token secret.
+Leave that variable unset unless the owner authorizes the external AI integration.
+The bridge acceptance workflow and upstream test/build/security checks remain mandatory.

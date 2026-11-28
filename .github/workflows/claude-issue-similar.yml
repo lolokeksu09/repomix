@@ -12,6 +12,8 @@ jobs:
   # no write token, no Bash, and no network tools, so injected instructions have
   # no channel to exfiltrate secrets or post anything.
   find:
+    # External AI processing is opt-in; the fork does not inherit credentials.
+    if: ${{ vars.ENABLE_CLAUDE_CODE == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     concurrency:
