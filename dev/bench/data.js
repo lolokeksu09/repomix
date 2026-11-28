@@ -1,6 +1,6 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795697081409,
-  "repoUrl": "https://github.com/yamadashy/repomix",
+  "lastUpdate": 1795868681464,
+  "repoUrl": "https://github.com/lolokeksu09/repomix",
   "entries": {
     "Repomix Performance": [
       {
@@ -17588,6 +17588,51 @@ window.BENCHMARK_DATA = {
             "range": "±29",
             "unit": "ms",
             "extra": "Median of 20 runs\nQ1: 1327ms, Q3: 1356ms\nAll times: 1307, 1313, 1314, 1323, 1327, 1327, 1328, 1331, 1332, 1337, 1337, 1339, 1339, 1351, 1353, 1356, 1365, 1366, 1377, 1394ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "325224375+lolokeksu09@users.noreply.github.com",
+            "name": "lolokeksu09",
+            "username": "lolokeksu09"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "870abcaba863421fc6f3f2046d0650f7a3d9567d",
+          "message": "feat(mcp): Add authenticated ChatGPT remote bridge (#1)\n\n* feat(mcp): Add bounded authenticated ChatGPT remote bridge\n\nUse the fork's real Repomix build with stateless HTTP, pinned public repository access, bounded output and a containerized deployment. Keep upstream stdio behavior unchanged. Add a real protocol/engine acceptance workflow.\n\n* fix(ci): Gate optional external integrations on fork configuration\n\nKeep coverage tests and artifacts mandatory. Upload only with a Codecov token and require explicit opt-in for Claude jobs. Do not mask errors from configured services.",
+          "timestamp": "2026-11-28T15:21:54+03:00",
+          "tree_id": "2eba30385dce3784bb645437460d4c203106d407",
+          "url": "https://github.com/lolokeksu09/repomix/commit/870abcaba863421fc6f3f2046d0650f7a3d9567d"
+        },
+        "date": 1795868680390,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Repomix Pack (macOS)",
+            "value": 1126,
+            "range": "±196",
+            "unit": "ms",
+            "extra": "Median of 30 runs\nQ1: 1027ms, Q3: 1223ms\nAll times: 815, 882, 921, 934, 966, 972, 974, 1027, 1047, 1068, 1072, 1078, 1082, 1094, 1112, 1126, 1130, 1146, 1153, 1153, 1190, 1205, 1223, 1223, 1230, 1253, 1268, 1283, 1287, 1592ms"
+          },
+          {
+            "name": "Repomix Pack (Linux)",
+            "value": 554,
+            "range": "±11",
+            "unit": "ms",
+            "extra": "Median of 20 runs\nQ1: 551ms, Q3: 562ms\nAll times: 542, 543, 544, 548, 551, 551, 552, 553, 553, 554, 554, 555, 557, 558, 560, 562, 562, 562, 564, 566ms"
+          },
+          {
+            "name": "Repomix Pack (Windows)",
+            "value": 1309,
+            "range": "±37",
+            "unit": "ms",
+            "extra": "Median of 20 runs\nQ1: 1293ms, Q3: 1330ms\nAll times: 1282, 1285, 1286, 1291, 1292, 1293, 1297, 1304, 1305, 1308, 1309, 1309, 1318, 1322, 1330, 1330, 1331, 1343, 1345, 1407ms"
           }
         ]
       }
