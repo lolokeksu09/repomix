@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795868681464,
+  "lastUpdate": 1796306127145,
   "repoUrl": "https://github.com/lolokeksu09/repomix",
   "entries": {
     "Repomix Performance": [
@@ -17633,6 +17633,44 @@ window.BENCHMARK_DATA = {
             "range": "±37",
             "unit": "ms",
             "extra": "Median of 20 runs\nQ1: 1293ms, Q3: 1330ms\nAll times: 1282, 1285, 1286, 1291, 1292, 1293, 1297, 1304, 1305, 1308, 1309, 1309, 1318, 1322, 1330, 1330, 1331, 1343, 1345, 1407ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "325224375+lolokeksu09@users.noreply.github.com",
+            "name": "lolokeksu09",
+            "username": "lolokeksu09"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "11e36847535a4412a774aa93801057e66d51d07e",
+          "message": "docs: add a task-oriented repository map (#2)",
+          "timestamp": "2026-12-03T16:38:25+03:00",
+          "tree_id": "ce2c85ac52264f822b6eb75354d4ecef219ed761",
+          "url": "https://github.com/lolokeksu09/repomix/commit/11e36847535a4412a774aa93801057e66d51d07e"
+        },
+        "date": 1796306125867,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Repomix Pack (Linux)",
+            "value": 523,
+            "range": "±12",
+            "unit": "ms",
+            "extra": "Median of 20 runs\nQ1: 514ms, Q3: 526ms\nAll times: 502, 504, 510, 510, 513, 514, 518, 518, 518, 521, 523, 523, 524, 524, 525, 526, 530, 540, 546, 558ms"
+          },
+          {
+            "name": "Repomix Pack (Windows)",
+            "value": 1261,
+            "range": "±26",
+            "unit": "ms",
+            "extra": "Median of 20 runs\nQ1: 1245ms, Q3: 1271ms\nAll times: 1226, 1230, 1231, 1240, 1245, 1245, 1253, 1255, 1255, 1257, 1261, 1261, 1268, 1268, 1268, 1271, 1272, 1278, 1280, 1321ms"
           }
         ]
       }
