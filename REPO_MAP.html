@@ -326,7 +326,18 @@ const colorTypes=[['Код','kt kts java rs py go ts js mjs cjs cpp cc c h hpp s
 const color=n=>{const dot=n.n.lastIndexOf('.');const ext=dot<0?'':n.n.slice(dot+1).toLowerCase();return colorTypes.find(x=>ext&&x[1].split(' ').includes(ext))||colorTypes.at(-1)};
 for(const c of colorTypes){const s=make('span',c[0]+'  ');s.style.borderLeft='5px solid var(--slot-'+c[2]+')';s.style.padding='0 8px 0 4px';$('key').append(s)}
 let repo,paths,root,folder,chosen,links,graphItems=[],graphLimit=6;
-const link=(p,dir=false)=>'https://github.com/lolokeksu09/'+encodeURIComponent(repo.name)+'/'+(dir?'tree':'blob')+'/'+repo.sha+'/'+p.split('/').map(encodeURIComponent).join('/');
+function githubLink(label, path, isDirectory) {
+  const anchor = make('a', label);
+  const parts = path ? path.split('/') : [];
+  if (!/^[a-zA-Z0-9._-]+$/.test(repo.name) || !/^[0-9a-f]{40}$/.test(repo.sha) ||
+      [repo.name, ...parts].some(part => part === '.' || part === '..')) return anchor;
+  anchor.href = 'https://github.com/';
+  anchor.pathname = ['lolokeksu09', repo.name, isDirectory ? 'tree' : 'blob', repo.sha, ...parts]
+    .map(encodeURIComponent).join('/');
+  anchor.target = '_blank';
+  anchor.rel = 'noopener noreferrer';
+  return anchor;
+}
 function dir(n,p){return {n,p,c:new Map(),bytes:0,f:0}}
 function loadRepo(){
  repo=repos[+$('repo').value];paths=new Map();root=dir(repo.name,'');paths.set('',root);
@@ -357,7 +368,7 @@ function drawGraph(){
  const more=$('next');more.hidden=graphLimit>=graphItems.length;more.textContent='Ещё '+(graphItems.length-graphLimit);more.onclick=()=>{graphLimit+=12;drawGraph()}
 }
 function openPath(p,scroll){const n=paths.get(p);if(!n)return;chosen=n;folder=n.c?n:paths.get(p.split('/').slice(0,-1).join('/'));$('query').value='';render();if(scroll)$('filesHeading').scrollIntoView()}
-function showSelected(){const n=chosen,s=$('selected');s.replaceChildren(make('b',n.p||repo.name),make('p',(n.c?format(n.f)+' файлов · ':'')+bytes(n.bytes),'quiet'));const a=make('a',n.c?'Папка на GitHub ↗':'Открыть файл на GitHub ↗');a.href=link(n.p,!!n.c);a.target='_blank';a.rel='noopener noreferrer';s.append(a)}
+function showSelected(){const n=chosen,s=$('selected');s.replaceChildren(make('b',n.p||repo.name),make('p',(n.c?format(n.f)+' файлов · ':'')+bytes(n.bytes),'quiet'));s.append(githubLink(n.c?'Папка на GitHub ↗':'Открыть файл на GitHub ↗',n.p,!!n.c))}
 function list(){const q=$('query').value.trim().toLowerCase(),host=$('listing');host.replaceChildren();const entries=q?[...paths.values()].filter(n=>n.p.toLowerCase().includes(q)):[...folder.c.values()];entries.sort((a,b)=>Number(!!b.c)-Number(!!a.c)||a.n.localeCompare(b.n));
  $('listTitle').textContent=q?'Совпадения · '+format(entries.length):'Содержимое папки · '+format(entries.length);
  for(const n of entries.slice(0,q?100:entries.length)){const b=make('button',(q?n.p:n.n)+(n.c?'/':''));b.onclick=()=>openPath(n.p,false);host.append(b)}
